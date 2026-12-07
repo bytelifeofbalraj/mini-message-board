@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message Details</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="message-detail-page">
+    <main class="message-detail">
+      <p class="message-detail__user"><%= message.user %></p>
+      <p class="message-detail__text"><%= message.text %></p>
+      <p class="message-detail__added"><%= message.added %></p>
+      <span class="message-detail__navigation">
+        <a class="message-detail__home-link" href="/"
+          >Return to the home page</a
+        >
+      </span>
+    </main>
+  </body>
+</html>
