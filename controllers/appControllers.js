@@ -52,13 +52,19 @@ const messagePost = (req, res) => {
 const openMessage = (req, res) => {
   const message = messages.find((message) => {
     if (message.id === Number(req.params.id)) {
-      console.log("Message Object: ", message);
       return message;
     }
   });
 
+  console.log("message: ", message);
+
+  if (!message) {
+    console.log("Reached 404 branch");
+    res.status(404).render("errors/errors", { title: "Message not found" });
+    return;
+  }
+
   //rendering
-  console.log(typeof message);
   res.render("pages/openMessage", { message: message });
 };
 
