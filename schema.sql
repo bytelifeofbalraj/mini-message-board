@@ -1,0 +1,7 @@
+CREATE TABLE messages(
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    username VARCHAR(200) NOT NULL,
+    added TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);

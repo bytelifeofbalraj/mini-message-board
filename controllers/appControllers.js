@@ -4,10 +4,6 @@ const db = require("../models/db");
 const home = async (req, res) => {
   const messages = await db.getAllMessages();
 
-  if (!messages) {
-    res.status(404).send("No message found");
-  }
-
   res.render("pages/index", { messages, title: "Mini Message Board" });
 };
 
@@ -23,7 +19,7 @@ const messagePost = async (req, res) => {
 };
 
 const openMessage = async (req, res) => {
-  const [message] = await db.getMessageById(req.params.id);
+  const message = await db.getMessageById(req.params.id);
 
   console.log("message: ", message);
 

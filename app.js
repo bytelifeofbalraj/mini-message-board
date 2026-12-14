@@ -2,7 +2,7 @@ const express = require("express");
 const app = express();
 const path = require("node:path");
 const router = require("./routes/appRouters");
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 //setting ejs
 app.set("views", path.join(__dirname, "views"));
@@ -25,6 +25,11 @@ app.use("/", router);
 //404
 app.use((req, res) => {
   res.status(404).render("errors/errors", { title: "Page not found" });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.statusCode || 500).send("Something went wrong");
 });
 
 //lisetning to server
