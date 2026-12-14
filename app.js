@@ -1,8 +1,8 @@
 const express = require("express");
 const app = express();
 const path = require("node:path");
-const PORT = process.env.PORT;
 const router = require("./routes/appRouters");
+const PORT = process.env.PORT;
 
 //setting ejs
 app.set("views", path.join(__dirname, "views"));

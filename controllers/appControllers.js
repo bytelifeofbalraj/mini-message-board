@@ -1,10 +1,9 @@
 const db = require("../models/db");
 
-//obj to array
-const messages = db.messages;
-
-//home contorller
+//home controller
 const home = async (req, res) => {
+  const messages = await db.getAllMessages();
+
   if (!messages) {
     res.status(404).send("No message found");
   }
@@ -16,45 +15,15 @@ const createMessage = (req, res) => {
   res.render("pages/form", { title: "New Message" });
 };
 
-const messagePost = (req, res) => {
-  const newMessage = req.body;
-  let idCounter = messages.length + 1;
-
-  const date = new Date();
-
-  const formattedDate = date
-    .toLocaleString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true,
-      timeZoneName: "short",
-    })
-    .toUpperCase()
-    .replace("IST", "(IST)");
-
-  messages.push({
-    id: idCounter,
-    text: newMessage.text,
-    user: newMessage.user,
-    added: formattedDate,
-  });
-
-  idCounter++;
+const messagePost = async (req, res) => {
+  const { text, username } = req.body;
+  await db.insertMessage(text, username);
 
   res.redirect("/");
 };
 
-const openMessage = (req, res) => {
-  const message = messages.find((message) => {
-    if (message.id === Number(req.params.id)) {
-      return message;
-    }
-  });
+const openMessage = async (req, res) => {
+  const [message] = await db.getMessageById(req.params.id);
 
   console.log("message: ", message);
 

@@ -9,7 +9,7 @@
   <body>
     <header class="site-header"></header>
     <main class="main-content"><% messages.forEach((message) => { %>
-            <h1><%= message.user %></h1>
+            <h1><%= message.username %></h1>
             <p><%= message.text %></p>
             <span><%= message.added %></span>
             <button><a href="message/<%= message.id %>">Open</a></button>
