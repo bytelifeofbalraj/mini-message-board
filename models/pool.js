@@ -8,9 +8,9 @@ console.log(
 );
 
 const pool = process.env.DATABASE_URL
-  ? new pool({
+  ? new Pool({
       connectionString: process.env.DATABASE_URL,
-      connectionTimeoutmillis: 30000,
+      connectionTimeoutMillis: 30000,
     })
   : new Pool({
       host: process.env.DB_HOST,
