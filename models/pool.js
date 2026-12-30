@@ -1,6 +1,12 @@
 require("dotenv").config();
 const { Pool } = require("pg");
 
+console.log("DATABASE_URL exists:", !!process.env.DATABASE_URL);
+console.log(
+  "DATABASE_URL host:",
+  process.env.DATABASE_URL?.split("@")[1]?.split("/")[0],
+);
+
 const pool = process.env.DATABASE_URL
   ? new pool({
       connectionString: process.env.DATABASE_URL,
